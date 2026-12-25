@@ -1,0 +1,13 @@
+# spf13/cobra の go test。箱に Go が無いので、最初のステップで公式の配布物を入れる（actions/setup-go の代わり）
+jobs:
+  test:
+    steps:
+      - name: setup-go
+        run: |
+          V=$(curl -fsSL 'https://go.dev/VERSION?m=text' | head -1)
+          curl -fsSL "https://go.dev/dl/$V.linux-amd64.tar.gz" | tar -xz -C ~
+          ~/go/bin/go version
+      - name: test
+        run: |
+          export PATH=~/go/bin:$PATH
+          go test -count=1 ./...

@@ -1,0 +1,20 @@
+# BurntSushi/memchr の cargo test。箱の cargo（Ubuntu の 1.75）と、rustup で入れた stable の 2 通り
+jobs:
+  test:
+    strategy:
+      matrix:
+        toolchain: [system, stable]
+    env:
+      TOOLCHAIN: ${{ matrix.toolchain }}
+    steps:
+      - name: setup-rust
+        run: |
+          if [ "$TOOLCHAIN" = stable ]; then
+            curl -fsSL https://sh.rustup.rs | sh -s -- -y -q --profile minimal --default-toolchain stable
+          fi
+          . ~/.cargo/env 2>/dev/null || true
+          cargo --version
+      - name: test
+        run: |
+          . ~/.cargo/env 2>/dev/null || true
+          cargo test -q 2>&1 | tail -15

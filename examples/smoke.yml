@@ -1,0 +1,21 @@
+name: smoke
+on: [push]
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: env
+        run: |
+          echo "nproc=$(nproc) CI=$CI"
+          ls | head
+  matrix:
+    needs: hello
+    strategy:
+      matrix:
+        n: [1, 2]
+    steps:
+      - run: echo "shard ${{ matrix.n }}"; sleep 2
+  fail:
+    steps:
+      - run: exit 3
